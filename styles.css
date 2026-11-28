@@ -1,0 +1,1460 @@
+:root {
+  color-scheme:light;
+  --ink:#203d35;
+  --muted:#64766e;
+  --green:#174e43;
+  --line:#dce4dc;
+  --paper:#fffefa;
+  --bg:#f1f4ee;
+  --orange:#b65a32;
+  --blue:#336b83;
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+button:disabled {
+  cursor:default;
+  opacity:.5;
+}
+
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible {
+  outline:3px solid #a45727;
+  outline-offset:4px;
+}
+
+button {
+  transition:background .18s,transform .18s;
+}
+
+button:active:not(:disabled) {
+  transform:translateY(1px);
+}
+
+[hidden] {
+  display:none!important;
+}
+
+.topbar {
+  height:94px;
+  max-width:1296px;
+  margin:auto;
+  padding:0 44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  gap:13px;
+  align-items:center;
+  color:var(--ink);
+  font-weight:750;
+  font-size:1.12rem;
+  text-decoration:none;
+  letter-spacing:-.035em;
+}
+
+.brand-icon {
+  width:42px;
+  height:45px;
+  background:var(--green);
+  color:#f5f6e8;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:1.9rem;
+}
+
+.brand small {
+  display:block;
+  font-size:.74rem;
+  letter-spacing:.035em;
+  font-weight:450;
+  margin-top:3px;
+  color:var(--muted);
+}
+
+.quiet-button {
+  background:transparent;
+  border:0;
+  display:flex;
+  gap:9px;
+  align-items:center;
+  min-height:44px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.quiet-button span {
+  border:1.5px solid #7f9186;
+  border-radius:50%;
+  width:20px;
+  height:20px;
+  font-size:.8rem;
+  display:grid;
+  place-items:center;
+}
+
+main {
+  max-width:1296px;
+  margin:auto;
+  padding:35px 44px 22px;
+}
+
+.mission {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  margin-bottom:29px;
+}
+
+.eyebrow {
+  font-size:.69rem;
+  font-weight:750;
+  letter-spacing:.17em;
+  color:var(--muted);
+  margin:0 0 9px;
+}
+
+h1 {
+  font-size:clamp(1.55rem,2.45vw,2.1rem);
+  letter-spacing:-.045em;
+  margin:0 0 10px;
+  font-weight:700;
+}
+
+.mission>div>p:last-child {
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.destination {
+  border:1px solid #d5dfd3;
+  border-radius:14px;
+  background:#e8eee2;
+  display:flex;
+  gap:13px;
+  align-items:center;
+  padding:16px 24px;
+  min-width:180px;
+}
+
+.destination svg {
+  width:31px;
+  height:34px;
+  stroke:#52735e;
+  stroke-width:1.6;
+  fill:none;
+}
+
+.destination span {
+  font-size:.64rem;
+  letter-spacing:.15em;
+  color:#5d725f;
+  font-weight:700;
+}
+
+.destination strong {
+  display:block;
+  font-size:1.2rem;
+  letter-spacing:0;
+  margin-top:4px;
+  color:var(--green);
+}
+
+#goal-check {
+  font-size:1.6rem;
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);
+  gap:24px;
+  align-items:stretch;
+}
+
+.station-card,.journal {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 4px 20px #233d3210;
+}
+
+.station-heading {
+  padding:23px 28px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+
+.station-heading .eyebrow {
+  font-size:.65rem;
+}
+
+.station-heading h2 {
+  font-size:1.65rem;
+  letter-spacing:-.04em;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+.tag {
+  font-size:.74rem;
+  white-space:nowrap;
+  border:1px solid #d7dfcc;
+  background:#f0f3e8;
+  color:#5c7058;
+  padding:7px 11px;
+  border-radius:30px;
+}
+
+.scene {
+  overflow:hidden;
+  background:#dce8dc;
+  line-height:0;
+}
+
+.scene svg {
+  width:100%;
+  height:auto;
+  max-height:340px;
+  display:block;
+}
+
+.scene.departing .scene-train {
+  animation:depart .28s ease-in forwards;
+}
+
+.scene.arriving {
+  animation:arrive .28s ease-out;
+}
+
+.station-bottom {
+  padding:0 28px 16px;
+}
+
+#station-description {
+  color:var(--muted);
+  font-size:.81rem;
+  margin:13px 0 24px;
+  line-height:1.5;
+}
+
+.choice-label h3 {
+  font-size:1.08rem;
+  margin:0 0 5px;
+  letter-spacing:-.02em;
+}
+
+.choice-label>span {
+  font-size:.81rem;
+  color:var(--muted);
+}
+
+.train-choices {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:17px 0 12px;
+}
+
+.train-button {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  text-align:left;
+  padding:17px 15px;
+  min-height:88px;
+}
+
+.train-a {
+  background:var(--green);
+}
+
+.train-b {
+  background:var(--blue);
+}
+
+.train-a:hover:not(:disabled) {
+  background:#226354;
+}
+
+.train-b:hover:not(:disabled) {
+  background:#255a70;
+}
+
+.train-letter {
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  height:41px;
+  border:1px solid #ffffff55;
+  border-radius:8px;
+  font-size:1.45rem;
+  font-weight:650;
+  background:#ffffff0b;
+}
+
+.train-button strong {
+  display:block;
+  font-size:1.1rem;
+  line-height:1.3;
+}
+
+.train-button small {
+  font-size:.68rem;
+  display:block;
+  color:#e2eee6;
+  margin-top:5px;
+}
+
+.train-button svg {
+  width:27px;
+  height:30px;
+  margin-left:auto;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  flex-shrink:0;
+}
+
+.travel-status {
+  font-size:.78rem;
+  color:#607668;
+  min-height:2.4em;
+  line-height:1.5;
+  margin:8px 0 0;
+}
+
+.journal {
+  padding:25px 24px 20px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.journal-title {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.notebook-icon {
+  font-size:1.9rem;
+  color:#63816d;
+}
+
+.journal-title .eyebrow {
+  font-size:.6rem;
+  margin-bottom:5px;
+}
+
+.journal h2 {
+  font-size:1.25rem;
+  letter-spacing:-.025em;
+  margin:0;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin:24px 0;
+  border-block:1px solid var(--line);
+  padding:18px 0;
+}
+
+.stats>div+div {
+  border-left:1px solid var(--line);
+  padding-left:21px;
+}
+
+.stats strong {
+  font-size:1.85rem;
+  line-height:1.2;
+  font-weight:600;
+  display:block;
+  letter-spacing:-.04em;
+}
+
+.stats span {
+  display:block;
+  font-size:.71rem;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.journal h3 {
+  font-size:.84rem;
+  margin:0 0 12px;
+  font-weight:650;
+}
+
+.route {
+  max-height:109px;
+  overflow:auto;
+  display:flex;
+  align-content:flex-start;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:2px 3px 8px 0;
+  font-size:.78rem;
+  line-height:1.6;
+}
+
+.route-station {
+  background:#edf2e8;
+  padding:3px 8px;
+  border-radius:5px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+.route-input {
+  display:inline-flex;
+  gap:5px;
+  align-items:center;
+  color:#7d8b80;
+}
+
+.route-input b {
+  color:var(--green);
+}
+
+.route-input.b b {
+  color:var(--blue);
+}
+
+.log-section {
+  margin-top:22px;
+}
+
+.log-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:5px;
+}
+
+.log-heading>span {
+  font-size:.64rem;
+  color:var(--muted);
+}
+
+.log-scroll {
+  max-height:167px;
+  min-height:118px;
+  overflow:auto;
+  padding-right:5px;
+  scrollbar-width:thin;
+}
+
+#empty-log {
+  font-size:.82rem;
+  color:var(--muted);
+  line-height:1.9;
+  border-left:2px solid #d5dfcf;
+  padding-left:13px;
+  margin:4px 0 0;
+}
+
+#travel-log {
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+#travel-log li {
+  border-bottom:1px solid #e5e9e1;
+  padding:10px 0;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:.77rem;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+#travel-log .input-badge {
+  flex:0 0 25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  background:#e3eee5;
+  border-radius:6px;
+  font-weight:750;
+}
+
+#travel-log .input-badge.b {
+  background:#e4edf3;
+  color:var(--blue);
+}
+
+#travel-log .reset-event {
+  color:var(--muted);
+  font-size:.73rem;
+  border-left:2px dashed #b4c1b1;
+  padding-left:9px;
+  display:block;
+}
+
+.event-number {
+  font-size:.65rem;
+  color:var(--muted);
+  display:block;
+}
+
+.paper-tip {
+  background:#f2f1e5;
+  border-radius:10px;
+  padding:13px;
+  display:flex;
+  gap:10px;
+  margin-top:auto;
+}
+
+.paper-tip svg {
+  width:22px;
+  height:22px;
+  flex-shrink:0;
+  stroke:#8c784b;
+  fill:none;
+  stroke-width:1.4;
+}
+
+.paper-tip p {
+  margin:0;
+  font-size:.73rem;
+  color:#756b4e;
+  line-height:1.6;
+}
+
+.paper-tip strong {
+  display:block;
+  color:#605c43;
+  font-weight:600;
+}
+
+.game-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  margin-top:22px;
+}
+
+.game-footer p {
+  font-size:.72rem;
+  color:var(--muted);
+  margin:8px 0 0 4px;
+}
+
+.secondary-button {
+  border:1px solid #cbd6c9;
+  border-radius:9px;
+  background:transparent;
+  color:var(--ink);
+  padding:12px 17px;
+  font-size:.85rem;
+  min-height:46px;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background:#e5ecdf;
+}
+
+.text-button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:13px 4px;
+  text-decoration:underline;
+  text-decoration-color:#b9c4b8;
+  text-underline-offset:4px;
+  font-size:.82rem;
+  min-height:44px;
+}
+
+.text-button:hover {
+  color:var(--ink);
+}
+
+.session-note {
+  text-align:center;
+  color:#6d7c70;
+  font-size:.68rem;
+  margin:22px 0 0;
+}
+
+.primary-button {
+  border:0;
+  border-radius:10px;
+  background:var(--green);
+  color:white;
+  padding:15px 22px;
+  min-height:48px;
+  font-weight:600;
+}
+
+.primary-button:hover {
+  background:#246957;
+}
+
+dialog {
+  color:var(--ink);
+  border:1px solid #d3ddcf;
+  border-radius:23px;
+  padding:34px 38px;
+  max-width:480px;
+  width:calc(100% - 32px);
+  background:var(--paper);
+  box-shadow:0 24px 100px #173d3540;
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+}
+
+dialog::backdrop {
+  background:#16352b85;
+  backdrop-filter:blur(5px);
+}
+
+dialog h2 {
+  font-size:1.8rem;
+  line-height:1.18;
+  letter-spacing:-.045em;
+  margin:9px 0 20px;
+}
+
+dialog p:not(.eyebrow) {
+  font-size:.9rem;
+  line-height:1.7;
+  color:#5c7066;
+}
+
+dialog .primary-button {
+  width:100%;
+  margin-top:10px;
+}
+
+.dialog-tip {
+  padding:14px 17px;
+  border-radius:10px;
+  background:#eef1e6;
+  color:#607451!important;
+}
+
+.dialog-art {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  height:103px;
+  margin:-34px -38px 28px;
+  background:#e7eedd;
+}
+
+.dialog-art svg {
+  width:62px;
+  height:70px;
+  fill:none;
+  stroke:var(--green);
+  stroke-width:2;
+}
+
+.dialog-art span {
+  border:1px solid #aec1a8;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  color:#5e795d;
+  font-size:.9rem;
+}
+
+.success-icon {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  background:#e5efde;
+  border-radius:50%;
+  color:var(--green);
+  font-size:1.8rem;
+  margin-bottom:22px;
+}
+
+#success-dialog .text-button {
+  width:100%;
+  margin-top:5px;
+}
+
+.dialog-actions {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-top:20px;
+}
+
+.dialog-actions .primary-button {
+  margin:0;
+  width:auto;
+}
+
+.noscript,.error-panel {
+  padding:30px;
+  background:#fff0df;
+  color:#75360c;
+  margin:30px;
+  border-radius:14px;
+}
+
+.noscript {
+  position:fixed;
+  inset:30px 0 auto;
+  z-index:10;
+}
+
+.teacher-mode {
+  max-width:1200px;
+  margin:auto;
+  padding:30px;
+}
+
+.teacher-mode h1 {
+  margin-top:20px;
+}
+
+.teacher-warning {
+  padding:15px;
+  background:#fff1d8;
+  border:1px solid #d9bd8e;
+  border-radius:10px;
+  line-height:1.6;
+}
+
+.teacher-diagram {
+  width:100%;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:auto;
+  margin:24px 0;
+}
+
+.teacher-diagram svg {
+  min-width:760px;
+  width:100%;
+  display:block;
+}
+
+.teacher-table {
+  border-collapse:collapse;
+  width:100%;
+  background:white;
+}
+
+.teacher-table th,.teacher-table td {
+  text-align:left;
+  border:1px solid var(--line);
+  padding:12px;
+}
+
+.teacher-table caption {
+  text-align:left;
+  font-weight:700;
+  padding:12px 0;
+}
+
+.teacher-mode a {
+  color:var(--green);
+}
+
+@keyframes depart {
+  to {
+    transform:translateX(750px);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity:.65;
+  }
+  to {
+    opacity:1;
+  }
+}
+
+@media(min-width:1400px) {
+  main {
+    padding-top:43px;
+  }
+  .mission {
+    margin-bottom:34px;
+  }
+  .scene svg {
+    max-height:365px;
+  }
+  .station-heading {
+    padding-block:26px;
+  }
+  .station-bottom {
+    padding-bottom:20px;
+  }
+  .journal {
+    padding:28px;
+  }
+}
+
+@media(max-width:1050px) {
+  .topbar {
+    padding-inline:25px;
+  }
+  main {
+    padding-inline:25px;
+  }
+  .workspace {
+    grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);
+    gap:18px;
+  }
+  .station-heading,.station-bottom {
+    padding-inline:20px;
+  }
+  .journal {
+    padding:22px 18px;
+  }
+  .train-button {
+    padding:14px 12px;
+    gap:9px;
+  }
+  .train-button svg {
+    display:none;
+  }
+  .train-button small {
+    font-size:.65rem;
+  }
+  .station-heading h2 {
+    font-size:1.4rem;
+  }
+  .tag {
+    font-size:.64rem;
+  }
+  .paper-tip {
+    margin-top:18px;
+  }
+}
+
+@media(max-width:780px) {
+  .workspace {
+    grid-template-columns:1fr;
+  }
+  .topbar {
+    height:80px;
+    padding-inline:20px;
+  }
+  main {
+    padding:27px 20px 20px;
+  }
+  .mission {
+    align-items:flex-start;
+  }
+  .destination {
+    min-width:0;
+    padding:12px 15px;
+    gap:10px;
+  }
+  .destination svg {
+    width:24px;
+  }
+  .destination strong {
+    font-size:1rem;
+  }
+  .mission>div>p:last-child {
+    font-size:.82rem;
+    line-height:1.6;
+  }
+  .mission h1 {
+    max-width:370px;
+  }
+  .journal {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 24px;
+  }
+  .journal-title {
+    grid-column:1;
+  }
+  .stats {
+    grid-column:2;
+    grid-row:1;
+    margin:0 0 20px;
+    padding:0 0 15px;
+    border-top:0;
+  }
+  .route-section {
+    grid-column:1;
+  }
+  .log-section {
+    grid-column:2;
+    grid-row:2/4;
+    margin-top:0;
+  }
+  .paper-tip {
+    grid-column:1;
+  }
+  .train-button svg {
+    display:block;
+  }
+  .scene svg {
+    max-height:none;
+  }
+  .station-heading {
+    padding-block:22px;
+  }
+  .station-bottom {
+    padding-bottom:18px;
+  }
+  .stats strong {
+    font-size:1.5rem;
+  }
+  .log-scroll {
+    max-height:225px;
+  }
+  .game-footer {
+    margin-top:18px;
+  }
+}
+
+@media(max-width:500px) {
+  .topbar {
+    padding-inline:16px;
+  }
+  .brand {
+    font-size:.95rem;
+    gap:9px;
+  }
+  .brand small {
+    font-size:.61rem;
+  }
+  .brand-icon {
+    width:35px;
+    height:39px;
+  }
+  .quiet-button {
+    font-size:.76rem;
+    gap:5px;
+  }
+  main {
+    padding:23px 14px 18px;
+  }
+  .mission {
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .mission h1 {
+    font-size:1.65rem;
+    max-width:240px;
+  }
+  .mission .eyebrow {
+    font-size:.6rem;
+  }
+  .destination {
+    padding:12px 10px;
+    margin-top:23px;
+    gap:7px;
+  }
+  .destination svg {
+    display:none;
+  }
+  .destination span {
+    font-size:.55rem;
+  }
+  .station-heading {
+    padding:20px 17px 16px;
+    gap:8px;
+  }
+  .station-heading h2 {
+    font-size:1.4rem;
+  }
+  .station-bottom {
+    padding-inline:17px;
+  }
+  .tag {
+    font-size:.61rem;
+    padding:6px 8px;
+  }
+  .train-choices {
+    gap:10px;
+  }
+  .train-button {
+    min-height:82px;
+    padding:13px 11px;
+    gap:8px;
+  }
+  .train-button svg {
+    display:none;
+  }
+  .train-letter {
+    flex-basis:29px;
+    height:35px;
+    font-size:1.15rem;
+  }
+  .train-button strong {
+    font-size:1rem;
+  }
+  .train-button small {
+    font-size:.59rem;
+  }
+  .journal {
+    display:flex;
+    padding:22px;
+  }
+  .stats {
+    margin:22px 0;
+    border-top:1px solid var(--line);
+    padding:16px 0;
+  }
+  .stats strong {
+    font-size:1.8rem;
+  }
+  .log-section {
+    margin-top:20px;
+  }
+  .log-scroll {
+    max-height:190px;
+  }
+  .paper-tip {
+    margin-top:20px;
+  }
+  .game-footer {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .game-footer>div,.game-footer .secondary-button {
+    width:100%;
+  }
+  .game-footer>div>p {
+    text-align:center;
+  }
+  .game-footer>.text-button {
+    align-self:center;
+  }
+  .session-note {
+    margin-top:10px;
+    font-size:.64rem;
+  }
+  dialog {
+    padding:28px 25px;
+  }
+  dialog h2 {
+    font-size:1.65rem;
+  }
+  .dialog-art {
+    margin:-28px -25px 25px;
+  }
+  .dialog-actions {
+    flex-direction:column;
+  }
+  .dialog-actions button,.dialog-actions .primary-button {
+    width:100%;
+  }
+  .teacher-mode {
+    padding:20px 12px;
+  }
+  .teacher-table {
+    font-size:.8rem;
+  }
+  .teacher-table td,.teacher-table th {
+    padding:8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+@media print {
+  .topbar,.mission,.workspace,.game-footer,.session-note,dialog {
+    display:none;
+  }
+  .teacher-diagram {
+    overflow:visible;
+  }
+  .teacher-diagram svg {
+    min-width:0;
+  }
+  .teacher-mode button,.teacher-mode>a {
+    display:none;
+  }
+  .teacher-mode {
+    padding:0;
+  }
+  .teacher-table {
+    font-size:10pt;
+  }
+  .teacher-diagram {
+    break-inside:avoid;
+  }
+}
+
+/* Unterrichtsrelevante Texte bleiben auch ohne Zoom gut lesbar. */
+#station-description,.choice-label>span,.stats span,.route,.journal h3,#travel-log li,.paper-tip p,.travel-status {
+  font-size:.875rem;
+}
+
+.train-button small {
+  font-size:.75rem;
+}
+
+.log-heading>span,.event-number,.session-note,.game-footer p,.journal-title .eyebrow,.station-heading .eyebrow {
+  font-size:.75rem;
+}
+
+.log-heading {
+  flex-wrap:wrap;
+}
+
+.paper-tip {
+  margin-top:18px;
+}
+
+.route {
+  max-height:116px;
+}
+
+.log-scroll {
+  max-height:170px;
+}
+
+.train-button small {
+  line-height:1.4;
+}
+
+@media(max-width:1050px) and (min-width:781px) {
+  .train-button small {
+    font-size:.75rem;
+  }
+  .train-button {
+    align-items:flex-start;
+  }
+  .train-letter {
+    flex-basis:29px;
+  }
+  .train-button small {
+    max-width:95px;
+  }
+}
+
+@media(max-width:500px) {
+  .train-button small {
+    font-size:.75rem;
+  }
+  .train-button {
+    align-items:flex-start;
+  }
+  .train-button small {
+    max-width:100px;
+  }
+  .train-letter {
+    margin-top:3px;
+  }
+}
+
+
+/* Bildschirmfüllender Spielbetrieb: kein Verkleinern per transform/zoom.
+   Karten bekommen den verfügbaren Platz. Nur Beobachtungslisten scrollen.
+   dvh berücksichtigt ein-/ausgeblendete Browserleisten auf dem iPad.
+   Lehreransicht und modale Dialoge behalten ihren eigenen Dokumentfluss. */
+.game-page {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+.game-page .topbar {
+  width: 100%;
+  height: clamp(48px, 8dvh, 76px);
+  padding-inline: clamp(16px, 3vw, 44px);
+}
+.game-page #game {
+  width: 100%;
+  min-height: 0;
+  padding: clamp(10px, 2dvh, 24px) clamp(14px, 3vw, 44px) 10px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: clamp(8px, 1.6dvh, 18px);
+}
+.game-page .mission { margin: 0; }
+.game-page .mission h1 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.game-page .mission .eyebrow { margin-bottom: 5px; }
+.game-page .destination { padding: 10px 18px; }
+.game-page .workspace { min-height: 0; gap: clamp(12px, 2vw, 24px); }
+.game-page .station-card { display: flex; flex-direction: column; min-height: 0; }
+.game-page .station-heading { flex: none; padding: 15px 22px; }
+.game-page .station-heading h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.game-page .station-heading .eyebrow { margin-bottom: 5px; }
+.game-page .scene { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.game-page .scene svg { width: 100%; height: 100%; max-height: none; }
+.game-page .station-bottom { flex: none; padding: 14px 22px 10px; }
+.game-page .choice-label { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.game-page .choice-label h3 { margin: 0; font-size: 1rem; }
+.game-page .choice-label > span { font-size: .8rem; }
+.game-page .train-choices { margin: 10px 0 8px; }
+.game-page .train-button { min-height: 64px; padding: 12px; align-items: center; }
+.game-page .train-letter { height: 36px; flex-basis: 32px; }
+.game-page .train-button small { max-width: none; }
+.game-page .travel-status { margin: 0; min-height: 2.9em; font-size: .8rem; line-height: 1.45; }
+.game-page .journal {
+  padding: 18px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(60px, .8fr) minmax(75px, 1.2fr) auto;
+  gap: 14px;
+}
+.game-page .journal-title, .game-page .stats, .game-page .route-section,
+.game-page .log-section, .game-page .paper-tip { grid-column: auto; grid-row: auto; margin: 0; }
+.game-page .stats { padding: 12px 0; }
+.game-page .stats strong { font-size: 1.65rem; }
+.game-page .stats span { font-size: .8rem; }
+.game-page .route-section, .game-page .log-section { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.game-page .journal h3 { margin: 0 0 7px; flex: none; }
+.game-page .log-heading { flex: none; }
+.game-page .route, .game-page .log-scroll {
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.game-page .paper-tip { padding: 10px; }
+.game-page .paper-tip p { font-size: .8rem; }
+.game-page .game-footer { margin: 0; align-items: center; flex-direction: row; }
+.game-page .game-footer > div { width: auto; }
+.game-page .game-footer .secondary-button { min-height: 44px; padding: 10px 15px; }
+.game-page .session-note { margin: 0; font-size: .7rem; }
+
+/* Tablets im Hochformat: Die Illustration bleibt groß, das Journal darunter
+   nutzt seine Breite für Verlauf und Protokoll nebeneinander. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .game-page .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .game-page .journal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px 20px; }
+  .game-page .journal-title { grid-column: 1; grid-row: 1; }
+  .game-page .stats { grid-column: 2; grid-row: 1; padding: 0; border: 0; }
+  .game-page .stats strong { font-size: 1.3rem; }
+  .game-page .stats span { font-size: .75rem; }
+  .game-page .route-section { grid-column: 1; grid-row: 2; }
+  .game-page .log-section { grid-column: 2; grid-row: 2; }
+  .game-page .paper-tip { display: none; }
+}
+
+/* Niedrige Fenster, etwa Laptop mit Browserleisten oder iPad quer. */
+@media (max-height: 760px) {
+  .game-page .journal { gap: 10px; padding: 14px; }
+  .game-page .station-heading { padding: 12px 18px; }
+  .game-page .station-bottom { padding: 10px 18px 7px; }
+  .game-page .stats { padding-block: 8px; }
+  .game-page .paper-tip { display: none; }
+  .game-page .journal { grid-template-rows: auto auto minmax(50px, .75fr) minmax(65px, 1.25fr); }
+}
+
+/* Smartphones im Hochformat: Bedienelemente bleiben groß und erreichbar;
+   zusätzliche Erklärung steht weiterhin unter „So geht’s“. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .game-page .topbar { height: 48px; padding-inline: 12px; }
+  .game-page .brand small { display: none; }
+  .game-page .brand-icon { width: 31px; height: 33px; font-size: 1.5rem; }
+  .game-page #game { padding: 10px 10px 6px; gap: 8px; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .game-page .mission h1 { font-size: 1.25rem; max-width: none; }
+  .game-page .mission .eyebrow { display: none; }
+  .game-page .destination { margin: 0; padding: 7px 10px; flex: none; }
+  .game-page .destination strong { font-size: .9rem; }
+  .game-page .mission { align-items: center; }
+  .game-page .workspace { gap: 10px; grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .game-page .station-heading { padding: 10px 13px; }
+  .game-page .station-heading .eyebrow { display: none; }
+  .game-page .station-heading h2 { font-size: 1.2rem; }
+  .game-page .tag { font-size: .65rem; }
+  .game-page .station-bottom { padding: 9px 13px 7px; }
+  .game-page .choice-label > span { display: none; }
+  .game-page .choice-label h3 { font-size: .9rem; }
+  .game-page .train-choices { margin: 8px 0; }
+  .game-page .train-button { min-height: 50px; padding: 8px 10px; }
+  .game-page .train-button small { display: none; }
+  .game-page .train-letter { height: 30px; flex-basis: 28px; margin: 0; }
+  .game-page .travel-status { font-size: .75rem; }
+  .game-page .journal { padding: 12px; gap: 10px 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .game-page .journal-title { gap: 7px; }
+  .game-page .journal-title .eyebrow, .game-page .notebook-icon { display: none; }
+  .game-page .journal h2 { font-size: 1rem; }
+  .game-page .journal h3 { font-size: .75rem; }
+  .game-page .stats { gap: 7px; padding: 0; }
+  .game-page .stats > div + div { padding-left: 7px; }
+  .game-page .stats strong { font-size: 1.05rem; }
+  .game-page .stats span { font-size: .65rem; line-height: 1.3; }
+  .game-page .route, .game-page #travel-log li { font-size: .75rem; }
+  .game-page #travel-log li { gap: 6px; padding-block: 7px; }
+  .game-page .log-heading > span { display: none; }
+  .game-page #empty-log { font-size: .75rem; line-height: 1.5; }
+  .game-page .game-footer { gap: 10px; }
+  .game-page .game-footer > div { flex: 1.4; }
+  .game-page .game-footer .secondary-button { font-size: .75rem; padding: 8px 10px; line-height: 1.3; }
+  .game-page .game-footer > .text-button { flex: 1; font-size: .75rem; padding: 5px; line-height: 1.4; align-self: auto; }
+  .game-page .session-note { display: none; }
+}
+
+/* Sehr breite, niedrige Displays bleiben zweispaltig. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .game-page .topbar { height: 44px; }
+  .game-page .brand small, .game-page .mission .eyebrow,
+  .game-page .choice-label, .game-page .train-button small,
+  .game-page .station-heading .eyebrow, .game-page .session-note,
+  .game-page .journal-title .eyebrow, .game-page .notebook-icon { display: none; }
+  .game-page #game { padding: 6px 14px; gap: 6px; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .game-page .mission h1 { font-size: 1.2rem; }
+  .game-page .destination { padding: 4px 10px; min-width: 120px; }
+  .game-page .destination strong { font-size: .9rem; }
+  .game-page .destination svg { width: 23px; height: 23px; }
+  .game-page .workspace { grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 12px; }
+  .game-page .station-heading { padding: 8px 13px; }
+  .game-page .station-heading h2 { font-size: 1.1rem; }
+  .game-page .station-bottom { padding: 5px 13px; }
+  .game-page .train-choices { margin: 4px 0; }
+  .game-page .train-button { min-height: 44px; padding: 5px 10px; }
+  .game-page .train-letter { height: 28px; flex-basis: 28px; }
+  .game-page .train-button strong { font-size: .95rem; }
+  .game-page .travel-status { font-size: .7rem; min-height: 2.9em; }
+  .game-page .journal { padding: 10px; gap: 7px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(34px, .7fr) minmax(48px, 1fr); }
+  .game-page .journal > * { grid-column: auto; grid-row: auto; }
+  .game-page .journal h2 { font-size: 1rem; }
+  .game-page .stats { padding: 4px 0; }
+  .game-page .stats > div { display: flex; align-items: baseline; gap: 7px; }
+  .game-page .stats strong { font-size: 1rem; }
+  .game-page .stats span { font-size: .65rem; margin: 0; }
+  .game-page .journal h3 { font-size: .75rem; margin-bottom: 3px; }
+  .game-page .route, .game-page #travel-log li { font-size: .7rem; }
+  .game-page .log-heading > span { display: none; }
+  .game-page .game-footer .secondary-button, .game-page .game-footer .text-button { font-size: .75rem; }
+}
+
+/* Bei sehr großer Textvergrößerung bleibt alles zugänglich, auch wenn ein
+   vollständiges Einpassen ohne unlesbar kleine Schrift nicht möglich ist. */
+@media (max-width: 319px), (max-height: 359px) {
+  .game-page { overflow: auto; height: auto; min-height: 100dvh; display: block; }
+  .game-page #game { min-height: 700px; }
+}
+/* Automatische Außenränder dürfen die Höhe des Grid-Kindes nicht verkürzen. */
+.game-page #game { margin: 0 auto; height: 100%; }
+@media (max-width: 900px) and (orientation: portrait) and (min-width: 601px) {
+  .game-page .workspace { grid-template-rows: minmax(0, 1.8fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) and (max-height: 650px) and (orientation: portrait) {
+  .game-page .workspace { grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .game-page .choice-label, .game-page .tag { display: none; }
+  .game-page .station-heading { padding-block: 8px; }
+}
+
+/* Entdeckendes Lernen: statt Journal nur die einzelne letzte Beobachtung. */
+.game-page .discovery-panel {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.last-trip-section { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.last-trip {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #edf2e8;
+  border: 1px solid #dce5d7;
+  border-radius: 12px;
+}
+.last-connection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.last-station { max-width: 100%; overflow-wrap: anywhere; font-weight: 600; }
+.last-input { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.last-input strong { padding: 5px 9px; border-radius: 7px; color: white; background: var(--green); font-size: .9rem; }
+.last-input.b strong { background: var(--blue); }
+.trip-arrow { color: #64766e; }
+.no-trip { margin: 0; color: var(--muted); line-height: 1.6; font-size: .9rem; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .game-page .discovery-panel { grid-template-rows: auto minmax(0, 1fr); }
+  .game-page .last-trip-section { grid-column: 1; grid-row: 2; }
+  .game-page .discovery-panel .paper-tip { display: flex; grid-column: 2; grid-row: 2; align-self: center; }
+  .last-trip { padding: 12px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .game-page .discovery-panel { grid-template-rows: auto minmax(0, 1fr); }
+  .game-page .last-trip-section { grid-column: 1 / -1; grid-row: 2; }
+  .game-page .discovery-panel .paper-tip { display: none; }
+  .last-trip { padding: 8px 10px; }
+  .last-connection { font-size: .875rem; gap: 5px 8px; line-height: 1.4; }
+  .last-input { gap: 5px; }
+  .last-input strong { font-size: .75rem; padding: 3px 6px; }
+  .no-trip { font-size: .8rem; }
+}
+@media (max-width: 600px) and (max-height: 650px) and (orientation: portrait) {
+  .game-page .workspace { grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .game-page .discovery-panel { grid-template-rows: auto auto minmax(0, 1fr); }
+  .game-page .last-trip-section { grid-column: 1; grid-row: 3; }
+  .last-trip { padding: 8px; }
+  .last-connection { font-size: .85rem; gap: 6px; }
+  .last-input strong { font-size: .75rem; padding: 3px 6px; }
+  .no-trip { font-size: .8rem; }
+}
+@media (max-width: 600px) and (max-height: 650px) and (orientation: portrait) {
+  .game-page .discovery-panel .stats > div { display: flex; align-items: center; gap: 5px; }
+  .game-page .discovery-panel .stats strong { flex: none; }
+  .game-page .discovery-panel .stats span { margin-top: 0; }
+  .game-page .last-trip-section h3 { margin-bottom: 4px; }
+  .last-trip { padding: 6px 8px; }
+}
